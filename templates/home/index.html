@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard — ExpenseTracker{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block header_actions %}
+<a href="/addmoney" class="btn btn-primary btn-sm">
+  <i class="fas fa-plus" aria-hidden="true"></i>
+  Add Entry
+</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<div class="hero-section">
+  <div class="hero-content">
+    <h2 class="hero-greeting">Welcome back, {{ request.user.username|title }}! 👋</h2>
+    <p class="hero-subtitle">Here's your financial overview for today.</p>
+    <div class="hero-actions">
+      <a href="/addmoney" class="btn btn-white btn-sm">
+        <i class="fas fa-plus" aria-hidden="true"></i>
+        Add Entry
+      </a>
+      <a href="/stats" class="btn btn-ghost-white btn-sm">
+        <i class="fas fa-chart-pie" aria-hidden="true"></i>
+        View Reports
+      </a>
+    </div>
+  </div>
+  <div class="hero-illustration">
+    <img src="{% static 'images/finance-hero.svg' %}" alt="" aria-hidden="true" />
+  </div>
+</div>
+
+<!-- ===== FINANCIAL KPI CARDS ===== -->
+<div class="stats-grid">
+
+  <!-- CARD 1: Total Transactions -->
+  <div class="stat-card accent-indigo">
+    <div class="stat-card-top">
+      <div>
+        <div class="stat-card-label">Total Transactions</div>
+        <div class="stat-card-value">{{ page_obj.paginator.count }}</div>
+      </div>
+      <div class="stat-card-icon indigo" aria-hidden="true"><i class="fas fa-receipt"></i></div>
+    </div>
+    <div class="stat-card-sub">All recorded entries</div>
+  </div>
+
+  <!-- CARD 2: Total Income -->
+  <div class="stat-card accent-green">
+    <div class="stat-card-top">
+      <div>
+        <div class="stat-card-label">Total Income</div>
+        <div class="stat-card-value text-success">+{{ total_income }}</div>
+      </div>
+      <div class="stat-card-icon green" aria-hidden="true"><i class="fas fa-arrow-trend-up"></i></div>
+    </div>
+    <div class="stat-card-sub">All time total earnings</div>
+  </div>
+
+  <!-- CARD 3: Total Expense -->
+  <div class="stat-card accent-red">
+    <div class="stat-card-top">
+      <div>
+        <div class="stat-card-label">Total Expense</div>
+        <div class="stat-card-value text-danger">−{{ total_expense }}</div>
+      </div>
+      <div class="stat-card-icon red" aria-hidden="true"><i class="fas fa-arrow-trend-down"></i></div>
+    </div>
+    <div class="stat-card-sub">All time total spending</div>
+  </div>
+
+  <!-- CARD 4: Current Balance -->
+  <div class="stat-card {% if total_balance >= 0 %}accent-green{% else %}accent-red{% endif %}">
+    <div class="stat-card-top">
+      <div>
+        <div class="stat-card-label">Current Balance</div>
+        <div class="stat-card-value {% if total_balance >= 0 %}text-success{% else %}text-danger{% endif %}">
+          {% if total_balance > 0 %}+{% endif %}{{ total_balance }}
+        </div>
+      </div>
+      <div class="stat-card-icon {% if total_balance >= 0 %}green{% else %}red{% endif %}" aria-hidden="true">
+        <i class="fas fa-wallet"></i>
+      </div>
+    </div>
+    <div class="stat-card-sub">Total Income − Total Expense</div>
+  </div>
+
+</div>
+
+<!-- ===== RECENT TRANSACTIONS — Desktop Table ===== -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">
+      <i class="fas fa-clock-rotate-left" aria-hidden="true"></i>
+      Recent Transactions
+    </span>
+    <div style="display:flex;align-items:center;gap:var(--space-3);">
+      <a href="/tables" class="btn btn-ghost btn-sm">View All</a>
+      <a href="/addmoney" class="btn btn-primary btn-sm">
+        <i class="fas fa-plus" aria-hidden="true"></i>
+        Add Entry
+      </a>
+    </div>
+  </div>
+
+  <!-- Desktop Table -->
+  <div class="table-container table-desktop-only">
+    <table class="data-table" role="table" aria-label="Recent transactions">
+      <thead>
+        <tr>
+          <th scope="col">Type</th>
+          <th scope="col">Category</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Date</th>
+          <th scope="col" class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for info in page_obj %}
+        <tr>
+          <td>
+            {% if info.add_money == 'Income' %}
+            <span class="badge badge-income"><i class="fas fa-arrow-up" aria-hidden="true"></i> Income</span>
+            {% else %}
+            <span class="badge badge-expense"><i class="fas fa-arrow-down" aria-hidden="true"></i> Expense</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="cat-cell">
+              {% if info.Category == 'Food' %}
+                <div class="cat-icon food"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+              {% elif info.Category == 'Travel' %}
+                <div class="cat-icon travel"><i class="fas fa-plane-departure" aria-hidden="true"></i></div>
+              {% elif info.Category == 'Shopping' %}
+                <div class="cat-icon shopping"><i class="fas fa-bag-shopping" aria-hidden="true"></i></div>
+              {% elif info.Category == 'Necessities' %}
+                <div class="cat-icon necessities"><i class="fas fa-house" aria-hidden="true"></i></div>
+              {% elif info.Category == 'Entertainment' %}
+                <div class="cat-icon entertainment"><i class="fas fa-film" aria-hidden="true"></i></div>
+              {% else %}
+                <div class="cat-icon other"><i class="fas fa-box" aria-hidden="true"></i></div>
+              {% endif %}
+              <span style="font-weight:500;color:var(--text-primary);">{{ info.Category }}</span>
+            </div>
+          </td>
+          <td class="col-amount">
+            <span class="{% if info.add_money == 'Income' %}text-success{% else %}text-danger{% endif %}" style="font-size:var(--text-md);">
+              {% if info.add_money == 'Expense' %}−{% else %}+{% endif %}{{ info.quantity }}
+            </span>
+          </td>
+          <td style="color:var(--text-muted);font-size:var(--text-sm);">{{ info.Date }}</td>
+          <td class="col-actions">
+            <a href="{% url 'expense_edit' info.id %}"
+               class="btn btn-ghost btn-icon btn-sm"
+               title="Edit transaction"
+               aria-label="Edit {{ info.Category }} transaction">
+              <i class="fas fa-pen" aria-hidden="true"></i>
+            </a>
+            <a href="{% url 'expense_delete' info.id %}"
+               class="btn btn-icon btn-sm"
+               style="background:var(--danger-light);color:var(--danger);border:1px solid #FECACA;"
+               title="Delete transaction"
+               aria-label="Delete {{ info.Category }} transaction"
+               onclick="return confirm('Delete this transaction? This action cannot be undone.');">
+              <i class="fas fa-trash" aria-hidden="true"></i>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5">
+            <div class="empty-state">
+              <img src="{% static 'images/empty-transactions.svg' %}" class="empty-state-img" alt="No transactions found" />
+              <p class="empty-state-title">No transactions yet</p>
+              <p class="empty-state-text">Start tracking your finances by adding your first income or expense entry.</p>
+              <a href="/addmoney" class="btn btn-primary">
+                <i class="fas fa-plus" aria-hidden="true"></i>
+                Add First Entry
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Transaction Cards -->
+  <div class="tx-card-list">
+    {% for info in page_obj %}
+    <div class="tx-card">
+      <div class="tx-card-left">
+        {% if info.Category == 'Food' %}
+          <div class="tx-card-cat-icon cat-icon food"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+        {% elif info.Category == 'Travel' %}
+          <div class="tx-card-cat-icon cat-icon travel"><i class="fas fa-plane-departure" aria-hidden="true"></i></div>
+        {% elif info.Category == 'Shopping' %}
+          <div class="tx-card-cat-icon cat-icon shopping"><i class="fas fa-bag-shopping" aria-hidden="true"></i></div>
+        {% elif info.Category == 'Necessities' %}
+          <div class="tx-card-cat-icon cat-icon necessities"><i class="fas fa-house" aria-hidden="true"></i></div>
+        {% elif info.Category == 'Entertainment' %}
+          <div class="tx-card-cat-icon cat-icon entertainment"><i class="fas fa-film" aria-hidden="true"></i></div>
+        {% else %}
+          <div class="tx-card-cat-icon cat-icon other"><i class="fas fa-box" aria-hidden="true"></i></div>
+        {% endif %}
+        <div class="tx-card-info">
+          <div class="tx-card-category">{{ info.Category }}</div>
+          <div class="tx-card-date">
+            {% if info.add_money == 'Income' %}
+            <span class="badge badge-income" style="font-size:10px;padding:2px 6px;">Income</span>
+            {% else %}
+            <span class="badge badge-expense" style="font-size:10px;padding:2px 6px;">Expense</span>
+            {% endif %}
+            &nbsp;{{ info.Date }}
+          </div>
+        </div>
+      </div>
+      <div class="tx-card-right">
+        <div class="tx-card-amount {% if info.add_money == 'Income' %}text-success{% else %}text-danger{% endif %}">
+          {% if info.add_money == 'Expense' %}−{% else %}+{% endif %}{{ info.quantity }}
+        </div>
+        <div class="tx-card-actions">
+          <a href="{% url 'expense_edit' info.id %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Edit">
+            <i class="fas fa-pen" aria-hidden="true"></i>
+          </a>
+          <a href="{% url 'expense_delete' info.id %}"
+             class="btn btn-icon btn-sm"
+             style="background:var(--danger-light);color:var(--danger);border:1px solid #FECACA;"
+             aria-label="Delete"
+             onclick="return confirm('Delete this transaction?');">
+            <i class="fas fa-trash" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+      <img src="{% static 'images/empty-transactions.svg' %}" class="empty-state-img" alt="No transactions" />
+      <p class="empty-state-title">No transactions yet</p>
+      <p class="empty-state-text">Add your first entry to start tracking.</p>
+      <a href="/addmoney" class="btn btn-primary btn-sm">
+        <i class="fas fa-plus" aria-hidden="true"></i> Add Entry
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.paginator.num_pages > 1 %}
+  <div class="pagination-wrapper">
+    <span class="pagination-info">
+      Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      &nbsp;&middot;&nbsp;
+      {{ page_obj.paginator.count }} total entr{% if page_obj.paginator.count != 1 %}ies{% else %}y{% endif %}
+    </span>
+    <nav class="pagination" aria-label="Transaction pages">
+      {% if page_obj.has_previous %}
+      <a class="page-link" href="?page=1" aria-label="First page"><i class="fas fa-angles-left" aria-hidden="true"></i></a>
+      <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous page"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>
+      {% endif %}
+      <span class="page-link active" aria-current="page">{{ page_obj.number }}</span>
+      {% if page_obj.has_next %}
+      <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next page"><i class="fas fa-chevron-right" aria-hidden="true"></i></a>
+      <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last page"><i class="fas fa-angles-right" aria-hidden="true"></i></a>
+      {% endif %}
+    </nav>
+  </div>
+  {% endif %}
+
+</div><!-- /.card -->
+
+{% endblock %}

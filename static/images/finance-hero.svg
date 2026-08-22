@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <defs>
+    <linearGradient id="walletBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5E3C"/>
+      <stop offset="100%" stop-color="#5C3A1E"/>
+    </linearGradient>
+    <linearGradient id="walletFlap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A0714F"/>
+      <stop offset="100%" stop-color="#7A4F2D"/>
+    </linearGradient>
+    <linearGradient id="walletInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D4A574"/>
+      <stop offset="100%" stop-color="#B8834A"/>
+    </linearGradient>
+    <linearGradient id="coinGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="coinGoldMed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="moneyGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="moneyGreen2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="plantGreen" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="4" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <filter id="coinShadow">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Trend arrow background -->
+  <polyline points="40,220 100,180 160,195 230,145 310,110 390,75" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" stroke-dasharray="6 4"/>
+  <polygon points="390,75 378,70 382,82" fill="#10B981" opacity="0.35"/>
+
+  <!-- Small scattered coins -->
+  <ellipse cx="68" cy="195" rx="16" ry="7" fill="#D97706" opacity="0.7"/>
+  <ellipse cx="68" cy="191" rx="16" ry="9" fill="url(#coinGold)" filter="url(#coinShadow)"/>
+  <ellipse cx="68" cy="191" rx="11" ry="6" fill="#FDE68A" opacity="0.5"/>
+  <ellipse cx="105" cy="215" rx="13" ry="6" fill="#D97706" opacity="0.7"/>
+  <ellipse cx="105" cy="211" rx="13" ry="7.5" fill="url(#coinGoldMed)" filter="url(#coinShadow)"/>
+  <ellipse cx="105" cy="211" rx="9" ry="5" fill="#FEF3C7" opacity="0.45"/>
+  <ellipse cx="50" cy="232" rx="11" ry="5" fill="#B45309" opacity="0.7"/>
+  <ellipse cx="50" cy="228" rx="11" ry="6.5" fill="url(#coinGold)" filter="url(#coinShadow)"/>
+  <ellipse cx="50" cy="228" rx="7" ry="4" fill="#FDE68A" opacity="0.4"/>
+
+  <!-- Large stacked coins -->
+  <ellipse cx="148" cy="250" rx="30" ry="8" fill="#000" opacity="0.12"/>
+  <ellipse cx="148" cy="248" rx="30" ry="9" fill="#92400E"/>
+  <ellipse cx="148" cy="244" rx="30" ry="9" fill="url(#coinGold)"/>
+  <ellipse cx="148" cy="236" rx="30" ry="9" fill="#92400E"/>
+  <ellipse cx="148" cy="232" rx="30" ry="9" fill="url(#coinGold)"/>
+  <ellipse cx="148" cy="224" rx="30" ry="9" fill="#92400E"/>
+  <ellipse cx="148" cy="220" rx="30" ry="9" fill="url(#coinGoldMed)"/>
+  <ellipse cx="148" cy="212" rx="30" ry="9" fill="#92400E"/>
+  <ellipse cx="148" cy="208" rx="30" ry="9" fill="url(#coinGold)"/>
+  <ellipse cx="148" cy="200" rx="30" ry="9" fill="#92400E"/>
+  <ellipse cx="148" cy="196" rx="30" ry="9" fill="url(#coinGoldMed)"/>
+  <ellipse cx="148" cy="196" rx="21" ry="6" fill="#FEF3C7" opacity="0.4"/>
+  <text x="148" y="200" text-anchor="middle" font-size="10" fill="#D97706" opacity="0.7" font-weight="bold" font-family="serif">$</text>
+
+  <!-- Medium coin pile -->
+  <ellipse cx="82" cy="255" rx="22" ry="7" fill="#000" opacity="0.1"/>
+  <ellipse cx="82" cy="252" rx="22" ry="6.5" fill="#92400E"/>
+  <ellipse cx="82" cy="248" rx="22" ry="6.5" fill="url(#coinGold)"/>
+  <ellipse cx="82" cy="241" rx="22" ry="6.5" fill="#92400E"/>
+  <ellipse cx="82" cy="237" rx="22" ry="6.5" fill="url(#coinGoldMed)"/>
+  <ellipse cx="82" cy="237" rx="15" ry="4.5" fill="#FEF3C7" opacity="0.35"/>
+
+  <!-- Wallet shadow -->
+  <rect x="248" y="100" width="185" height="125" rx="14" fill="#000" opacity="0.18" filter="url(#shadow)"/>
+  <!-- Wallet body -->
+  <rect x="242" y="94" width="185" height="125" rx="14" fill="url(#walletBody)"/>
+  <line x1="255" y1="94" x2="255" y2="219" stroke="#6B4226" stroke-width="0.8" opacity="0.4"/>
+  <line x1="268" y1="94" x2="268" y2="219" stroke="#6B4226" stroke-width="0.8" opacity="0.3"/>
+  <!-- Card slots -->
+  <rect x="256" y="106" width="80" height="55" rx="6" fill="#7A4F2D" opacity="0.7"/>
+  <rect x="258" y="108" width="76" height="15" rx="4" fill="#9B6B45" opacity="0.8"/>
+  <rect x="258" y="126" width="76" height="15" rx="4" fill="#8B5E3C" opacity="0.6"/>
+  <rect x="258" y="144" width="40" height="10" rx="3" fill="#A07050" opacity="0.5"/>
+  <!-- Inner pocket -->
+  <rect x="346" y="106" width="68" height="55" rx="6" fill="url(#walletInner)"/>
+  <rect x="350" y="110" width="60" height="8" rx="2" fill="#FFF" opacity="0.15"/>
+
+  <!-- Cash bills -->
+  <g transform="rotate(-8, 300, 94)">
+    <rect x="262" y="56" width="96" height="48" rx="4" fill="url(#moneyGreen)" opacity="0.92"/>
+    <rect x="266" y="60" width="88" height="40" rx="2" fill="none" stroke="#059669" stroke-width="1.2" opacity="0.6"/>
+    <ellipse cx="310" cy="80" rx="12" ry="8" fill="#059669" opacity="0.35"/>
+    <text x="310" y="84" text-anchor="middle" font-size="9" fill="#FFF" opacity="0.55" font-family="serif">$</text>
+  </g>
+  <rect x="270" y="54" width="96" height="46" rx="4" fill="url(#moneyGreen2)" opacity="0.95"/>
+  <rect x="274" y="58" width="88" height="38" rx="2" fill="none" stroke="#34D399" stroke-width="1" opacity="0.5"/>
+  <ellipse cx="318" cy="77" rx="12" ry="8" fill="#059669" opacity="0.3"/>
+  <text x="318" y="81" text-anchor="middle" font-size="9" fill="#FFF" opacity="0.6" font-family="serif">$</text>
+  <g transform="rotate(6, 318, 94)">
+    <rect x="278" y="58" width="96" height="44" rx="4" fill="#6EE7B7" opacity="0.88"/>
+    <rect x="282" y="62" width="88" height="36" rx="2" fill="none" stroke="#34D399" stroke-width="1" opacity="0.5"/>
+    <ellipse cx="326" cy="80" rx="11" ry="7" fill="#10B981" opacity="0.3"/>
+    <text x="326" y="84" text-anchor="middle" font-size="9" fill="#047857" opacity="0.7" font-family="serif">$</text>
+  </g>
+
+  <!-- Wallet flap top -->
+  <rect x="242" y="94" width="185" height="32" rx="14" fill="url(#walletFlap)"/>
+  <rect x="242" y="108" width="185" height="18" rx="0" fill="url(#walletFlap)" opacity="0.8"/>
+  <!-- Clasp -->
+  <circle cx="423" cy="156" r="10" fill="#C8922A"/>
+  <circle cx="423" cy="156" r="7" fill="url(#coinGold)"/>
+  <circle cx="423" cy="156" r="4" fill="#FDE68A" opacity="0.6"/>
+
+  <!-- Plant -->
+  <path d="M398,60 C398,60 396,100 395,130 C394,145 392,158 392,165" stroke="url(#plantGreen)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M397,90 C390,75 370,70 365,78 C360,86 375,95 397,90Z" fill="url(#plantGreen)" opacity="0.9"/>
+  <path d="M396,108 C405,93 425,90 428,99 C431,108 415,115 396,108Z" fill="#34D399" opacity="0.85"/>
+  <path d="M394,128 C386,112 364,108 361,118 C358,128 376,133 394,128Z" fill="url(#plantGreen)" opacity="0.8"/>
+  <path d="M398,55 C398,55 392,42 398,38 C404,42 398,55 398,55Z" fill="#34D399"/>
+  <path d="M398,55 C398,55 405,38 410,42 C412,50 404,56 398,55Z" fill="#10B981" opacity="0.75"/>
+  <!-- Pot -->
+  <path d="M385,165 L388,185 Q392,192 398,192 Q404,192 408,185 L411,165Z" fill="#C8922A"/>
+  <rect x="383" y="162" width="30" height="6" rx="3" fill="#D97706"/>
+
+  <!-- Sparkles -->
+  <circle cx="200" cy="80" r="3" fill="#FCD34D" opacity="0.7"/>
+  <circle cx="210" cy="68" r="2" fill="#FCD34D" opacity="0.5"/>
+  <circle cx="190" cy="72" r="1.5" fill="#FCD34D" opacity="0.5"/>
+  <circle cx="445" cy="75" r="2.5" fill="#FFF" opacity="0.4"/>
+  <circle cx="455" cy="90" r="1.5" fill="#FFF" opacity="0.3"/>
+  <circle cx="165" cy="170" r="3" fill="#10B981" opacity="0.5"/>
+  <circle cx="175" cy="160" r="2" fill="#10B981" opacity="0.4"/>
+
+  <!-- Up arrow badge -->
+  <g transform="translate(195, 130)">
+    <circle cx="0" cy="0" r="18" fill="#10B981" opacity="0.15"/>
+    <polyline points="-7,6 0,-6 7,6" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <line x1="0" y1="-6" x2="0" y2="12" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Transaction — ExpenseTracker{% endblock %}
+{% block page_title %}Edit Transaction{% endblock %}
+
+{% block content %}
+<div style="max-width:560px;">
+  <div class="page-header">
+    <div class="page-header-title">
+      <h1>Edit Transaction</h1>
+      <div class="breadcrumb">
+        <a href="/index">Dashboard</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-current">Edit Transaction</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="fas fa-pen" aria-hidden="true"></i> Update Transaction</span>
+    </div>
+    <div class="card-body">
+      <form method="post" action="{% url 'addmoney_update' addmoney_info.id %}" novalidate>
+        {% csrf_token %}
+
+        <!-- Type — BUG FIXED: each radio has its own correct static value -->
+        <div class="form-group">
+          <label class="form-label">Transaction Type <span class="required">*</span></label>
+          <div class="radio-group" role="radiogroup" aria-label="Transaction type">
+            <label class="radio-option expense">
+              <input type="radio" name="add_money" value="Expense"
+                     {% if addmoney_info.add_money == 'Expense' %}checked{% endif %} required />
+              <i class="fas fa-arrow-down" aria-hidden="true"></i> Expense
+            </label>
+            <label class="radio-option income">
+              <input type="radio" name="add_money" value="Income"
+                     {% if addmoney_info.add_money == 'Income' %}checked{% endif %} required />
+              <i class="fas fa-arrow-up" aria-hidden="true"></i> Income
+            </label>
+          </div>
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+          <label class="form-label" for="quantity">Amount <span class="required">*</span></label>
+          <div class="input-with-prefix">
+            <i class="fas fa-coins input-prefix-icon" aria-hidden="true"></i>
+            <input class="form-control" type="number" id="quantity" name="quantity"
+                   value="{{ addmoney_info.quantity }}" required min="0" />
+          </div>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+          <label class="form-label" for="Date">Date <span class="required">*</span></label>
+          <div class="input-with-prefix">
+            <i class="fas fa-calendar input-prefix-icon" aria-hidden="true"></i>
+            <input class="form-control" type="date" id="Date" name="Date"
+                   value="{{ addmoney_info.Date }}" required />
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label" for="Category">Category <span class="required">*</span></label>
+          <select class="form-control" id="Category" name="Category" required>
+            <option value="Food"          {% if addmoney_info.Category == 'Food' %}selected{% endif %}>🍔 Food</option>
+            <option value="Travel"        {% if addmoney_info.Category == 'Travel' %}selected{% endif %}>✈️ Travel</option>
+            <option value="Shopping"      {% if addmoney_info.Category == 'Shopping' %}selected{% endif %}>🛍️ Shopping</option>
+            <option value="Necessities"   {% if addmoney_info.Category == 'Necessities' %}selected{% endif %}>🏠 Necessities</option>
+            <option value="Entertainment" {% if addmoney_info.Category == 'Entertainment' %}selected{% endif %}>🎬 Entertainment</option>
+            <option value="Other"         {% if addmoney_info.Category == 'Other' %}selected{% endif %}>📦 Other</option>
+          </select>
+        </div>
+
+        <div class="flex gap-3" style="margin-top:var(--space-6);">
+          <button type="submit" class="btn btn-primary btn-lg flex-1">
+            <i class="fas fa-check" aria-hidden="true"></i> Save Changes
+          </button>
+          <a href="/index" class="btn btn-ghost btn-lg">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

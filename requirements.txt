@@ -1,0 +1,5 @@
+Django==3.0.5
+Pillow>=8.0.0
+asgiref~=3.2
+pytz
+sqlparse>=0.2.2

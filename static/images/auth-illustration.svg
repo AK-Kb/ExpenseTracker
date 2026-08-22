@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <defs>
+    <linearGradient id="phoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="barGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="barWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FFF" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="coinAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="phoneShadow">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background decorative circles -->
+  <circle cx="50" cy="80" r="90" fill="#FFF" opacity="0.04"/>
+  <circle cx="360" cy="400" r="110" fill="#FFF" opacity="0.04"/>
+  <circle cx="380" cy="60" r="50" fill="#FFF" opacity="0.05"/>
+  <circle cx="20" cy="380" r="70" fill="#10B981" opacity="0.06"/>
+
+  <!-- Floating card - top left -->
+  <rect x="30" y="60" width="105" height="62" rx="12" fill="#FFF" opacity="0.09"/>
+  <rect x="42" y="74" width="40" height="5" rx="2.5" fill="#FFF" opacity="0.5"/>
+  <rect x="42" y="85" width="60" height="5" rx="2.5" fill="#FFF" opacity="0.3"/>
+  <rect x="42" y="96" width="28" height="8" rx="4" fill="#10B981" opacity="0.7"/>
+  <text x="56" y="103" text-anchor="middle" font-size="6" fill="#FFF" font-family="system-ui" opacity="0.9">+12%</text>
+
+  <!-- Floating card - top right -->
+  <rect x="268" y="45" width="110" height="62" rx="12" fill="#FFF" opacity="0.09"/>
+  <rect x="280" y="59" width="50" height="5" rx="2.5" fill="#FFF" opacity="0.5"/>
+  <rect x="280" y="70" width="35" height="5" rx="2.5" fill="#FFF" opacity="0.3"/>
+  <circle cx="356" cy="74" r="16" stroke="#FFF" stroke-width="4" stroke-opacity="0.2" fill="none"/>
+  <circle cx="356" cy="74" r="16" stroke="#F59E0B" stroke-width="4" stroke-opacity="0.8" fill="none" stroke-dasharray="60 40" stroke-dashoffset="25"/>
+  <circle cx="356" cy="74" r="16" stroke="#10B981" stroke-width="4" stroke-opacity="0.8" fill="none" stroke-dasharray="30 70" stroke-dashoffset="-35"/>
+
+  <!-- Floating card - bottom left -->
+  <rect x="22" y="335" width="100" height="58" rx="12" fill="#FFF" opacity="0.08"/>
+  <rect x="34" y="349" width="40" height="5" rx="2.5" fill="#FFF" opacity="0.45"/>
+  <rect x="34" y="360" width="55" height="4" rx="2" fill="#FFF" opacity="0.25"/>
+  <polyline points="34,375 48,368 62,372 76,362 90,355" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" fill="none"/>
+
+  <!-- Floating card - bottom right -->
+  <rect x="272" y="348" width="108" height="58" rx="12" fill="#FFF" opacity="0.08"/>
+  <rect x="284" y="362" width="45" height="5" rx="2.5" fill="#FFF" opacity="0.45"/>
+  <rect x="284" y="373" width="60" height="4" rx="2" fill="#FFF" opacity="0.25"/>
+  <rect x="284" y="382" width="30" height="12" rx="6" fill="#F59E0B" opacity="0.65"/>
+  <text x="299" y="391" text-anchor="middle" font-size="7" fill="#FFF" font-family="system-ui" opacity="0.9">Savings</text>
+
+  <!-- Phone body -->
+  <g filter="url(#phoneShadow)">
+    <rect x="118" y="88" width="164" height="288" rx="24" fill="url(#phoneGrad)" stroke="#FFF" stroke-width="1.5" stroke-opacity="0.2"/>
+    <rect x="168" y="88" width="64" height="14" rx="7" fill="#FFF" opacity="0.08"/>
+    <rect x="126" y="106" width="148" height="262" rx="16" fill="url(#screenGrad)"/>
+
+    <!-- Status bar -->
+    <circle cx="142" cy="116" r="2.5" fill="#FFF" opacity="0.4"/>
+    <circle cx="250" cy="116" r="2.5" fill="#FFF" opacity="0.4"/>
+    <rect x="256" y="113" width="12" height="6" rx="2" fill="#FFF" opacity="0.3"/>
+
+    <!-- Balance card on screen -->
+    <rect x="133" y="124" width="134" height="64" rx="12" fill="#FFF" opacity="0.12"/>
+    <rect x="143" y="134" width="55" height="5" rx="2.5" fill="#FFF" opacity="0.45"/>
+    <rect x="143" y="146" width="90" height="10" rx="4" fill="#FFF" opacity="0.65"/>
+    <rect x="143" y="162" width="40" height="6" rx="3" fill="#10B981" opacity="0.75"/>
+    <polyline points="237,156 241,150 245,156" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" fill="none"/>
+    <line x1="241" y1="150" x2="241" y2="162" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- Chart label -->
+    <rect x="143" y="198" width="55" height="5" rx="2.5" fill="#FFF" opacity="0.35"/>
+
+    <!-- Bar chart -->
+    <rect x="143" y="242" width="16" height="36" rx="4" fill="url(#barWhite)" opacity="0.6"/>
+    <rect x="164" y="228" width="16" height="50" rx="4" fill="url(#barGreen)"/>
+    <rect x="185" y="234" width="16" height="44" rx="4" fill="url(#barWhite)" opacity="0.5"/>
+    <rect x="206" y="216" width="16" height="62" rx="4" fill="url(#barGreen)" opacity="0.9"/>
+    <rect x="227" y="238" width="16" height="40" rx="4" fill="url(#barWhite)" opacity="0.45"/>
+    <line x1="136" y1="278" x2="264" y2="278" stroke="#FFF" stroke-width="0.8" stroke-opacity="0.2"/>
+
+    <!-- Transaction list -->
+    <rect x="133" y="286" width="134" height="28" rx="8" fill="#FFF" opacity="0.07"/>
+    <circle cx="147" cy="300" r="8" fill="#F59E0B" opacity="0.6"/>
+    <rect x="160" y="294" width="42" height="5" rx="2.5" fill="#FFF" opacity="0.5"/>
+    <rect x="160" y="302" width="28" height="4" rx="2" fill="#FFF" opacity="0.25"/>
+    <rect x="222" y="296" width="34" height="8" rx="4" fill="#10B981" opacity="0.5"/>
+    <rect x="133" y="318" width="134" height="28" rx="8" fill="#FFF" opacity="0.05"/>
+    <circle cx="147" cy="332" r="8" fill="#FFF" opacity="0.2"/>
+    <rect x="160" y="326" width="36" height="5" rx="2.5" fill="#FFF" opacity="0.35"/>
+    <rect x="160" y="334" width="22" height="4" rx="2" fill="#FFF" opacity="0.2"/>
+    <rect x="222" y="328" width="34" height="8" rx="4" fill="#FFF" opacity="0.2"/>
+
+    <!-- Home indicator -->
+    <rect x="176" y="354" width="48" height="4" rx="2" fill="#FFF" opacity="0.25"/>
+  </g>
+
+  <!-- Floating coins -->
+  <ellipse cx="90" cy="178" rx="26" ry="8" fill="#D97706" opacity="0.6"/>
+  <ellipse cx="90" cy="172" rx="26" ry="10" fill="url(#coinAuth)"/>
+  <ellipse cx="90" cy="172" rx="18" ry="6.5" fill="#FEF3C7" opacity="0.35"/>
+  <text x="90" y="176" text-anchor="middle" font-size="9" fill="#92400E" font-weight="bold" font-family="serif" opacity="0.7">$</text>
+
+  <ellipse cx="318" cy="265" rx="22" ry="7" fill="#D97706" opacity="0.5"/>
+  <ellipse cx="318" cy="259" rx="22" ry="8.5" fill="url(#coinAuth)"/>
+  <ellipse cx="318" cy="259" rx="15" ry="5.5" fill="#FEF3C7" opacity="0.3"/>
+  <text x="318" y="263" text-anchor="middle" font-size="8" fill="#92400E" font-weight="bold" font-family="serif" opacity="0.6">$</text>
+
+  <ellipse cx="340" cy="155" rx="16" ry="5.5" fill="#D97706" opacity="0.4"/>
+  <ellipse cx="340" cy="151" rx="16" ry="6.5" fill="url(#coinAuth)" opacity="0.8"/>
+  <ellipse cx="340" cy="151" rx="10" ry="4" fill="#FEF3C7" opacity="0.25"/>
+
+  <ellipse cx="72" cy="318" rx="18" ry="5.5" fill="#D97706" opacity="0.35"/>
+  <ellipse cx="72" cy="313" rx="18" ry="6.5" fill="url(#coinAuth)" opacity="0.75"/>
+  <ellipse cx="72" cy="305" rx="18" ry="5.5" fill="#D97706" opacity="0.35"/>
+  <ellipse cx="72" cy="300" rx="18" ry="6.5" fill="url(#coinAuth)" opacity="0.75"/>
+  <ellipse cx="72" cy="300" rx="12" ry="4" fill="#FEF3C7" opacity="0.3"/>
+
+  <!-- Plant sprout -->
+  <path d="M310,140 C310,140 308,170 306,188" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M309,155 C303,142 284,138 282,146 C280,154 294,158 309,155Z" fill="#10B981" opacity="0.6"/>
+  <path d="M308,168 C315,155 332,153 334,161 C336,169 322,173 308,168Z" fill="#10B981" opacity="0.5"/>
+  <path d="M310,138 C310,138 305,127 310,124 C315,127 310,138 310,138Z" fill="#10B981" opacity="0.65"/>
+
+  <!-- Trend line decoration -->
+  <polyline points="28,290 65,265 108,280 158,248 210,232 260,215 305,198" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.15" stroke-dasharray="6 5" fill="none"/>
+
+  <!-- Sparkle stars -->
+  <g transform="translate(58, 220)">
+    <line x1="0" y1="-7" x2="0" y2="7" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <line x1="-7" y1="0" x2="7" y2="0" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <line x1="-5" y1="-5" x2="5" y2="5" stroke="#FFF" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+    <line x1="5" y1="-5" x2="-5" y2="5" stroke="#FFF" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+  </g>
+  <g transform="translate(350, 330)">
+    <line x1="0" y1="-6" x2="0" y2="6" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="-4" y1="-4" x2="4" y2="4" stroke="#F59E0B" stroke-width="1" stroke-linecap="round" opacity="0.35"/>
+    <line x1="4" y1="-4" x2="-4" y2="4" stroke="#F59E0B" stroke-width="1" stroke-linecap="round" opacity="0.35"/>
+  </g>
+  <g transform="translate(148, 420)">
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+    <line x1="-5" y1="0" x2="5" y2="0" stroke="#10B981" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Floating dots -->
+  <circle cx="355" cy="200" r="3" fill="#FFF" opacity="0.2"/>
+  <circle cx="365" cy="212" r="2" fill="#FFF" opacity="0.15"/>
+  <circle cx="50" cy="420" r="3.5" fill="#F59E0B" opacity="0.3"/>
+  <circle cx="38" cy="410" r="2" fill="#F59E0B" opacity="0.2"/>
+  <circle cx="270" cy="420" r="3" fill="#10B981" opacity="0.3"/>
+</svg>

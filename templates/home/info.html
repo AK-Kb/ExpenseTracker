@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Yearly Report — ExpenseTracker{% endblock %}
+{% block page_title %}Yearly Report{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-title">
+    <h1>Yearly Expense Report</h1>
+    <div class="breadcrumb">
+      <a href="/index">Dashboard</a>
+      <span class="breadcrumb-separator">›</span>
+      <span class="breadcrumb-current">Yearly Report</span>
+    </div>
+  </div>
+  <div class="flex gap-3">
+    <a href="/weekly" class="btn btn-ghost btn-sm">
+      <i class="fas fa-calendar-week" aria-hidden="true"></i> Weekly
+    </a>
+    <a href="/stats" class="btn btn-ghost btn-sm">
+      <i class="fas fa-chart-pie" aria-hidden="true"></i> Monthly
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">
+      <i class="fas fa-chart-pie" aria-hidden="true"></i>
+      Expense by Category
+    </span>
+    <span style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;">
+      Last 12 months
+    </span>
+  </div>
+  <div class="card-body" style="padding:var(--space-4);">
+    <div class="chart-wrapper" style="min-height:380px;">
+      <canvas id="myChart" role="img" aria-label="Yearly expense pie chart by category"></canvas>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:var(--space-4);display:flex;gap:var(--space-3);flex-wrap:wrap;">
+  <a href="/stats" class="btn btn-outline">
+    <i class="fas fa-chart-pie" aria-hidden="true"></i> Monthly Report
+  </a>
+  <a href="/tables" class="btn btn-ghost">
+    <i class="fas fa-list-ul" aria-hidden="true"></i> Browse All Transactions
+  </a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js" crossorigin="anonymous"></script>
+<script src="{% static 'javascript/info.js' %}"></script>
+{% endblock %}

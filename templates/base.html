@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}ExpenseTracker{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{% static 'main.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <a href="/index" class="sidebar-logo" aria-label="Go to Dashboard">
+        <div class="sidebar-logo-icon" aria-hidden="true"><i class="fas fa-wallet"></i></div>
+        <span class="sidebar-logo-text">ExpenseTracker</span>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <a href="/index" class="nav-item" aria-label="Dashboard">
+          <i class="fas fa-gauge-high" aria-hidden="true"></i><span>Dashboard</span>
+        </a>
+        <a href="/addmoney" class="nav-item nav-item-accent" aria-label="Add new entry">
+          <i class="fas fa-plus-circle" aria-hidden="true"></i><span>Add Entry</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Records</div>
+        <a href="/weekly" class="nav-item" aria-label="Weekly report">
+          <i class="fas fa-calendar-week" aria-hidden="true"></i><span>Weekly</span>
+        </a>
+        <a href="/stats" class="nav-item" aria-label="Monthly report">
+          <i class="fas fa-chart-pie" aria-hidden="true"></i><span>Monthly</span>
+        </a>
+        <a href="/info" class="nav-item" aria-label="Yearly report">
+          <i class="fas fa-chart-bar" aria-hidden="true"></i><span>Yearly</span>
+        </a>
+        <a href="/tables" class="nav-item" aria-label="Transaction history">
+          <i class="fas fa-list-ul" aria-hidden="true"></i><span>History</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Account</div>
+        <a href="/profile" class="nav-item" aria-label="My profile">
+          <i class="fas fa-user-circle" aria-hidden="true"></i><span>Profile</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar-sidebar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</div>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name">{{ request.user.username }}</span>
+          <span class="sidebar-user-role">Member</span>
+        </div>
+      </div>
+      <a href="/handleLogout" class="logout-btn" title="Logout" aria-label="Logout">
+        <i class="fas fa-right-from-bracket" aria-hidden="true"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div class="main-wrapper">
+
+    <!-- Top header -->
+    <header class="top-header">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <div class="header-content">
+        <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+        <div class="header-actions">{% block header_actions %}{% endblock %}</div>
+      </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="flash-zone" role="alert" aria-live="polite">
+      {% for message in messages %}
+      <div class="flash flash-{{ message.tags }}">
+        <i class="fas {% if message.tags == 'success' %}fa-circle-check{% elif message.tags == 'danger' %}fa-circle-xmark{% elif message.tags == 'warning' %}fa-triangle-exclamation{% else %}fa-circle-info{% endif %}" aria-hidden="true"></i>
+        <span class="flash-message">{{ message }}</span>
+        <button class="flash-close" onclick="this.parentElement.style.opacity='0';setTimeout(()=>this.parentElement.remove(),200);" aria-label="Dismiss">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Page Content -->
+    <main class="main-content" id="main-content">{% block content %}{% endblock %}</main>
+
+  </div><!-- /.main-wrapper -->
+
+  <!-- ===== MOBILE BOTTOM NAVIGATION ===== -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <div class="mob-nav-list">
+      <a href="/index" class="mob-nav-item" aria-label="Dashboard">
+        <i class="fas fa-gauge-high" aria-hidden="true"></i>
+        <span>Home</span>
+      </a>
+      <a href="/stats" class="mob-nav-item" aria-label="Reports">
+        <i class="fas fa-chart-pie" aria-hidden="true"></i>
+        <span>Reports</span>
+      </a>
+      <div class="mob-nav-add-wrapper">
+        <a href="/addmoney" class="mob-nav-add" aria-label="Add new entry">
+          <i class="fas fa-plus" aria-hidden="true"></i>
+        </a>
+      </div>
+      <a href="/tables" class="mob-nav-item" aria-label="History">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+        <span>History</span>
+      </a>
+      <a href="/profile" class="mob-nav-item" aria-label="Profile">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
+        <span>Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---- Sidebar toggle (mobile) ---- */
+      var menuToggle = document.getElementById('menuToggle');
+      var sidebar    = document.getElementById('sidebar');
+      var overlay    = document.getElementById('sidebarOverlay');
+
+      function openSidebar() {
+        sidebar.classList.add('open');
+        overlay.classList.add('visible');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeSidebar() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('visible');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuToggle.addEventListener('click', function () {
+        sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+      });
+      overlay.addEventListener('click', closeSidebar);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebar();
+      });
+
+      /* Close sidebar when a nav link is clicked (mobile) */
+      sidebar.querySelectorAll('.nav-item').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) closeSidebar();
+        });
+      });
+
+      /* ---- Active nav item ---- */
+      var currentPath = window.location.pathname;
+
+      /* Sidebar */
+      document.querySelectorAll('.sidebar .nav-item').forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (href && href !== '/' && currentPath.startsWith(href)) {
+          link.classList.add('active');
+        }
+      });
+
+      /* Mobile bottom nav */
+      document.querySelectorAll('.mob-nav-item').forEach(function(link) {
+        var href = link.getAttribute('href');
+        if (href && href !== '/' && currentPath.startsWith(href)) {
+          link.classList.add('active');
+        }
+      });
+
+      /* ---- Auto-dismiss flash messages after 5s ---- */
+      setTimeout(function () {
+        document.querySelectorAll('.flash').forEach(function (el) {
+          el.style.transition = 'opacity 0.3s ease';
+          el.style.opacity = '0';
+          setTimeout(function () { if (el.parentNode) el.remove(); }, 300);
+        });
+      }, 5000);
+
+      /* ---- Password visibility toggle ---- */
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.password-toggle');
+        if (!btn) return;
+        var targetId = btn.getAttribute('data-target');
+        var input = document.getElementById(targetId);
+        if (!input) return;
+        var icon = btn.querySelector('i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          if (icon) { icon.className = 'fas fa-eye-slash'; }
+          btn.setAttribute('aria-label', 'Hide password');
+        } else {
+          input.type = 'password';
+          if (icon) { icon.className = 'fas fa-eye'; }
+          btn.setAttribute('aria-label', 'Show password');
+        }
+      });
+
+    }());
+  </script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

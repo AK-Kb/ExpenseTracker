@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ExpenseTracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{% static 'main.css' %}" />
+</head>
+<body>
+
+<div class="auth-split-layout">
+
+  <!-- ===== LEFT PANEL ===== -->
+  <div class="auth-panel-left" aria-hidden="true">
+    <div class="auth-panel-illustration">
+      <img src="{% static 'images/auth-illustration.svg' %}" alt="" />
+    </div>
+    <div class="auth-panel-tagline">
+      <h2>Start your financial journey</h2>
+      <p>Join thousands of users who track their spending and reach their savings goals faster.</p>
+    </div>
+    <div style="position:relative;z-index:1;display:flex;gap:12px;margin-top:2rem;flex-wrap:wrap;justify-content:center;">
+      <div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:8px 16px;display:flex;align-items:center;gap:8px;">
+        <i class="fas fa-check-circle" style="color:#10B981;font-size:14px;"></i>
+        <span style="color:white;font-size:13px;font-weight:600;">Free Forever</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:8px 16px;display:flex;align-items:center;gap:8px;">
+        <i class="fas fa-chart-bar" style="color:#F59E0B;font-size:14px;"></i>
+        <span style="color:white;font-size:13px;font-weight:600;">Smart Reports</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="auth-panel-right">
+    <div class="auth-card-container" style="max-width:480px;">
+
+      <a href="/" class="auth-logo" aria-label="ExpenseTracker home">
+        <div class="auth-logo-icon"><i class="fas fa-wallet"></i></div>
+        <span class="auth-logo-text">ExpenseTracker</span>
+      </a>
+
+      {% if messages %}
+      <div style="margin-bottom:1rem;" role="alert" aria-live="polite">
+        {% for message in messages %}
+        <div class="flash flash-{{ message.tags }}">
+          <i class="fas {% if message.tags == 'success' %}fa-circle-check{% elif message.tags == 'danger' %}fa-circle-xmark{% else %}fa-circle-info{% endif %}" aria-hidden="true"></i>
+          <span class="flash-message">{{ message }}</span>
+          <button class="flash-close" onclick="this.parentElement.style.opacity='0';setTimeout(()=>this.parentElement.remove(),200);" aria-label="Dismiss">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h1 class="auth-card-title">Create your account</h1>
+          <p class="auth-card-subtitle">Fill in your details to get started for free</p>
+        </div>
+
+        <div class="auth-card-body">
+          <form action="/handleSignup/" method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="form-group">
+              <label class="form-label" for="uname">Username <span class="required">*</span></label>
+              <div class="input-with-prefix">
+                <i class="fas fa-at input-prefix-icon" aria-hidden="true"></i>
+                <input class="form-control" type="text" id="uname" name="uname"
+                       placeholder="Choose a username" required maxlength="15" autocomplete="username" autofocus />
+              </div>
+              <span class="form-text">Max 15 characters, letters and numbers only.</span>
+            </div>
+
+            <!-- First / Last name -->
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="fname">First Name</label>
+                <input class="form-control" type="text" id="fname" name="fname"
+                       placeholder="First name" autocomplete="given-name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lname">Last Name</label>
+                <input class="form-control" type="text" id="lname" name="lname"
+                       placeholder="Last name" autocomplete="family-name" />
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+              <div class="input-with-prefix">
+                <i class="fas fa-envelope input-prefix-icon" aria-hidden="true"></i>
+                <input class="form-control" type="email" id="email" name="email"
+                       placeholder="you@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <!-- Profession & Income -->
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="profession">Profession</label>
+                <select class="form-control" id="profession" name="profession">
+                  <option value="Employee">Employee</option>
+                  <option value="Business">Business</option>
+                  <option value="Student">Student</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="income">Monthly Income <span class="required">*</span></label>
+                <input class="form-control" type="number" id="income" name="income"
+                       placeholder="0" required min="0" />
+              </div>
+            </div>
+
+            <!-- Savings target -->
+            <div class="form-group">
+              <label class="form-label" for="Savings">Savings Target <span class="required">*</span></label>
+              <input class="form-control" type="number" id="Savings" name="Savings"
+                     placeholder="Amount you aim to save" required min="0" />
+              <span class="form-text"><i class="fas fa-circle-info" aria-hidden="true"></i> Used in your monthly/weekly savings reports.</span>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Passwords -->
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="pass1">Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input class="form-control" type="password" id="pass1" name="pass1"
+                         placeholder="Create a password" required autocomplete="new-password" />
+                  <button type="button" class="password-toggle" data-target="pass1" aria-label="Show password">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pass2">Confirm Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <input class="form-control" type="password" id="pass2" name="pass2"
+                         placeholder="Confirm password" required autocomplete="new-password" />
+                  <button type="button" class="password-toggle" data-target="pass2" aria-label="Show password">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:var(--space-2);">
+              <i class="fas fa-user-plus" aria-hidden="true"></i>
+              Create Account
+            </button>
+          </form>
+        </div>
+
+        <div class="auth-card-footer">
+          Already have an account? <a href="/">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.password-toggle');
+    if (!btn) return;
+    var targetId = btn.getAttribute('data-target');
+    var input = document.getElementById(targetId);
+    if (!input) return;
+    var icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      if (icon) icon.className = 'fas fa-eye-slash';
+      btn.setAttribute('aria-label', 'Hide password');
+    } else {
+      input.type = 'password';
+      if (icon) icon.className = 'fas fa-eye';
+      btn.setAttribute('aria-label', 'Show password');
+    }
+  });
+
+  setTimeout(function() {
+    document.querySelectorAll('.flash').forEach(function(el) {
+      el.style.transition = 'opacity 0.3s ease';
+      el.style.opacity = '0';
+      setTimeout(function() { if(el.parentNode) el.remove(); }, 300);
+    });
+  }, 5000);
+</script>
+</body>
+</html>

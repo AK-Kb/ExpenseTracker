@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}History — ExpenseTracker{% endblock %}
+{% block page_title %}History{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="page-header-title">
+    <h1>Transaction History</h1>
+    <p>Search and browse all your recorded transactions</p>
+  </div>
+  <a href="/addmoney" class="btn btn-primary btn-sm">
+    <i class="fas fa-plus" aria-hidden="true"></i> Add Entry
+  </a>
+</div>
+
+<!-- Search/Filter Card -->
+<div class="card" style="margin-bottom:var(--space-4);">
+  <div class="card-body" style="padding:var(--space-5);">
+    <form action="/search/" method="get" role="search">
+      <div class="filter-bar">
+        <div class="form-group">
+          <label class="form-label" for="fromdate">From Date</label>
+          <div class="input-with-prefix">
+            <i class="fas fa-calendar-days input-prefix-icon" aria-hidden="true"></i>
+            <input class="form-control" type="date" id="fromdate" name="fromdate"
+                   value="{{ request.GET.fromdate }}" required aria-label="Start date" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="todate">To Date</label>
+          <div class="input-with-prefix">
+            <i class="fas fa-calendar-check input-prefix-icon" aria-hidden="true"></i>
+            <input class="form-control" type="date" id="todate" name="todate"
+                   value="{{ request.GET.todate }}" required aria-label="End date" />
+          </div>
+        </div>
+        <div class="form-group" style="flex:0;align-self:flex-end;">
+          <label class="form-label" style="visibility:hidden;">Action</label>
+          <div class="flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Search
+            </button>
+            <a href="{% url 'tables' %}" class="btn btn-ghost" title="Clear filter and show all">
+              <i class="fas fa-rotate-left" aria-hidden="true"></i> Reset
+            </a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Transactions Table -->
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">
+      <i class="fas fa-list-ul" aria-hidden="true"></i>
+      Transactions
+    </span>
+    {% if addmoney %}
+    <span style="font-size:var(--text-sm);color:var(--text-muted);">
+      {{ addmoney|length }} record{% if addmoney|length != 1 %}s{% endif %} found
+    </span>
+    {% endif %}
+  </div>
+
+  <!-- Desktop Table -->
+  <div class="table-container table-desktop-only">
+    <table class="data-table" role="table" aria-label="Transaction history">
+      <thead>
+        <tr>
+          <th scope="col">Type</th>
+          <th scope="col">Category</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for money in addmoney %}
+        <tr>
+          <td>
+            {% if money.add_money == 'Income' %}
+            <span class="badge badge-income"><i class="fas fa-arrow-up" aria-hidden="true"></i> Income</span>
+            {% else %}
+            <span class="badge badge-expense"><i class="fas fa-arrow-down" aria-hidden="true"></i> Expense</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="cat-cell">
+              {% if money.Category == 'Food' %}
+                <div class="cat-icon food"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+              {% elif money.Category == 'Travel' %}
+                <div class="cat-icon travel"><i class="fas fa-plane-departure" aria-hidden="true"></i></div>
+              {% elif money.Category == 'Shopping' %}
+                <div class="cat-icon shopping"><i class="fas fa-bag-shopping" aria-hidden="true"></i></div>
+              {% elif money.Category == 'Necessities' %}
+                <div class="cat-icon necessities"><i class="fas fa-house" aria-hidden="true"></i></div>
+              {% elif money.Category == 'Entertainment' %}
+                <div class="cat-icon entertainment"><i class="fas fa-film" aria-hidden="true"></i></div>
+              {% else %}
+                <div class="cat-icon other"><i class="fas fa-box" aria-hidden="true"></i></div>
+              {% endif %}
+              <span style="font-weight:500;color:var(--text-primary);">{{ money.Category }}</span>
+            </div>
+          </td>
+          <td class="col-amount">
+            <span class="{% if money.add_money == 'Income' %}text-success{% else %}text-danger{% endif %}" style="font-size:var(--text-md);">
+              {% if money.add_money == 'Expense' %}−{% else %}+{% endif %}{{ money.quantity }}
+            </span>
+          </td>
+          <td style="color:var(--text-muted);font-size:var(--text-sm);">{{ money.Date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4">
+            <div class="empty-state">
+              <img src="{% static 'images/empty-transactions.svg' %}" class="empty-state-img" alt="No transactions found" />
+              <p class="empty-state-title">No transactions found</p>
+              <p class="empty-state-text">
+                {% if request.GET.fromdate %}
+                  No records match your selected date range. Try a different date range or reset the filter.
+                {% else %}
+                  You haven't recorded any transactions yet.
+                {% endif %}
+              </p>
+              <div class="flex gap-3 justify-center flex-wrap">
+                <a href="{% url 'tables' %}" class="btn btn-ghost btn-sm">
+                  <i class="fas fa-rotate-left" aria-hidden="true"></i> Reset Filter
+                </a>
+                <a href="/addmoney" class="btn btn-primary btn-sm">
+                  <i class="fas fa-plus" aria-hidden="true"></i> Add Entry
+                </a>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Transaction Cards -->
+  <div class="tx-card-list">
+    {% for money in addmoney %}
+    <div class="tx-card">
+      <div class="tx-card-left">
+        {% if money.Category == 'Food' %}
+          <div class="tx-card-cat-icon cat-icon food"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+        {% elif money.Category == 'Travel' %}
+          <div class="tx-card-cat-icon cat-icon travel"><i class="fas fa-plane-departure" aria-hidden="true"></i></div>
+        {% elif money.Category == 'Shopping' %}
+          <div class="tx-card-cat-icon cat-icon shopping"><i class="fas fa-bag-shopping" aria-hidden="true"></i></div>
+        {% elif money.Category == 'Necessities' %}
+          <div class="tx-card-cat-icon cat-icon necessities"><i class="fas fa-house" aria-hidden="true"></i></div>
+        {% elif money.Category == 'Entertainment' %}
+          <div class="tx-card-cat-icon cat-icon entertainment"><i class="fas fa-film" aria-hidden="true"></i></div>
+        {% else %}
+          <div class="tx-card-cat-icon cat-icon other"><i class="fas fa-box" aria-hidden="true"></i></div>
+        {% endif %}
+        <div class="tx-card-info">
+          <div class="tx-card-category">{{ money.Category }}</div>
+          <div class="tx-card-date">
+            {% if money.add_money == 'Income' %}
+              <span class="badge badge-income" style="font-size:10px;padding:2px 6px;">Income</span>
+            {% else %}
+              <span class="badge badge-expense" style="font-size:10px;padding:2px 6px;">Expense</span>
+            {% endif %}
+            &nbsp;{{ money.Date }}
+          </div>
+        </div>
+      </div>
+      <div class="tx-card-right">
+        <div class="tx-card-amount {% if money.add_money == 'Income' %}text-success{% else %}text-danger{% endif %}">
+          {% if money.add_money == 'Expense' %}−{% else %}+{% endif %}{{ money.quantity }}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+      <img src="{% static 'images/empty-transactions.svg' %}" class="empty-state-img" alt="No transactions" />
+      <p class="empty-state-title">No transactions found</p>
+      <div class="flex gap-3 justify-center flex-wrap" style="margin-top:var(--space-3);">
+        <a href="{% url 'tables' %}" class="btn btn-ghost btn-sm">Reset</a>
+        <a href="/addmoney" class="btn btn-primary btn-sm">
+          <i class="fas fa-plus" aria-hidden="true"></i> Add Entry
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

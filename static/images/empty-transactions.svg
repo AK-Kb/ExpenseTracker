@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <linearGradient id="ledgerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="spineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C7D2FE"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <linearGradient id="magGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <filter id="bookShadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#94A3B8" flood-opacity="0.2"/>
+    </filter>
+    <filter id="magShadow">
+      <feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="#94A3B8" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Open ledger book -->
+  <g filter="url(#bookShadow)">
+    <ellipse cx="158" cy="188" rx="90" ry="10" fill="#CBD5E1" opacity="0.35"/>
+    <!-- Left page -->
+    <path d="M72,68 Q72,62 78,62 L152,62 L152,182 L72,182 Q66,182 66,176Z" fill="url(#pageGrad)"/>
+    <!-- Right page -->
+    <path d="M164,62 L238,62 Q244,62 244,68 L244,176 Q244,182 238,182 L164,182Z" fill="url(#pageGrad)"/>
+    <!-- Spine -->
+    <rect x="149" y="58" width="18" height="128" rx="4" fill="url(#spineGrad)"/>
+    <line x1="158" y1="62" x2="158" y2="182" stroke="#A5B4FC" stroke-width="0.8" opacity="0.6"/>
+    <!-- Top cover -->
+    <rect x="66" y="54" width="188" height="10" rx="5" fill="url(#ledgerGrad)"/>
+
+    <!-- Left page ruled lines -->
+    <line x1="82" y1="88" x2="142" y2="88" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="82" y1="102" x2="142" y2="102" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="82" y1="116" x2="130" y2="116" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="82" y1="130" x2="138" y2="130" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="82" y1="144" x2="125" y2="144" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="82" y1="158" x2="135" y2="158" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="82" y="80" width="22" height="6" rx="3" fill="#EEF2FF"/>
+
+    <!-- Right page ruled lines -->
+    <line x1="172" y1="88" x2="232" y2="88" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="172" y1="102" x2="228" y2="102" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="172" y1="116" x2="220" y2="116" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="172" y1="130" x2="232" y2="130" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="172" y1="144" x2="215" y2="144" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="172" y1="158" x2="225" y2="158" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="210" y="80" width="22" height="6" rx="3" fill="#EEF2FF"/>
+  </g>
+
+  <!-- Magnifying glass -->
+  <g filter="url(#magShadow)" transform="translate(175, 108) rotate(35)">
+    <rect x="-5" y="42" width="10" height="38" rx="5" fill="#CBD5E1"/>
+    <rect x="-3" y="42" width="6" height="36" rx="3" fill="#E2E8F0"/>
+    <circle cx="0" cy="0" r="34" fill="#94A3B8" opacity="0.3"/>
+    <circle cx="0" cy="0" r="30" fill="url(#magGlass)" opacity="0.85"/>
+    <circle cx="0" cy="0" r="30" stroke="#94A3B8" stroke-width="6" fill="none"/>
+    <path d="M-16,-20 Q-8,-26 2,-22" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.7" fill="none"/>
+    <text x="0" y="14" text-anchor="middle" font-size="34" fill="#94A3B8" font-weight="700" font-family="system-ui, sans-serif" opacity="0.55">?</text>
+  </g>
+
+  <!-- Floating dots -->
+  <circle cx="60" cy="130" r="4" fill="#C7D2FE" opacity="0.6"/>
+  <circle cx="52" cy="115" r="2.5" fill="#E2E8F0" opacity="0.8"/>
+  <circle cx="70" cy="108" r="2" fill="#C7D2FE" opacity="0.5"/>
+  <circle cx="258" cy="135" r="3.5" fill="#C7D2FE" opacity="0.5"/>
+  <circle cx="266" cy="120" r="2" fill="#E2E8F0" opacity="0.7"/>
+
+  <!-- Bottom indicator dots -->
+  <circle cx="148" cy="210" r="4" fill="#C7D2FE"/>
+  <circle cx="160" cy="210" r="4" fill="#E2E8F0"/>
+  <circle cx="172" cy="210" r="4" fill="#EEF2FF"/>
+
+  <!-- Dashed orbit circle -->
+  <circle cx="195" cy="145" r="58" stroke="#EEF2FF" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+</svg>

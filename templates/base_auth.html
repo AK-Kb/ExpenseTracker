@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}ExpenseTracker{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{% static 'main.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="auth-layout">
+  <div class="auth-wrapper {% block auth_wrapper_class %}{% endblock %}">
+
+    <!-- Brand -->
+    <a href="/" class="auth-logo" style="margin-bottom:var(--space-6);" aria-label="ExpenseTracker home">
+      <div class="auth-logo-icon"><i class="fas fa-wallet"></i></div>
+      <span class="auth-logo-text">ExpenseTracker</span>
+    </a>
+
+    <!-- Flash messages -->
+    {% if messages %}
+    <div style="margin-bottom:var(--space-4);" role="alert" aria-live="polite">
+      {% for message in messages %}
+      <div class="flash flash-{{ message.tags }}">
+        <i class="fas {% if message.tags == 'success' %}fa-circle-check{% elif message.tags == 'danger' %}fa-circle-xmark{% else %}fa-circle-info{% endif %}" aria-hidden="true"></i>
+        <span class="flash-message">{{ message }}</span>
+        <button class="flash-close" onclick="this.parentElement.style.opacity='0';setTimeout(()=>this.parentElement.remove(),200);" aria-label="Dismiss">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="auth-card">
+      <div class="auth-card-header">{% block content %}{% endblock %}</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* Password visibility toggle (for pages that need it) */
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.password-toggle');
+    if (!btn) return;
+    var targetId = btn.getAttribute('data-target');
+    var input = document.getElementById(targetId);
+    if (!input) return;
+    var icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      if (icon) icon.className = 'fas fa-eye-slash';
+      btn.setAttribute('aria-label', 'Hide password');
+    } else {
+      input.type = 'password';
+      if (icon) icon.className = 'fas fa-eye';
+      btn.setAttribute('aria-label', 'Show password');
+    }
+  });
+  /* Auto-dismiss flash */
+  setTimeout(function() {
+    document.querySelectorAll('.flash').forEach(function(el) {
+      el.style.transition = 'opacity 0.3s ease';
+      el.style.opacity = '0';
+      setTimeout(function() { if(el.parentNode) el.remove(); }, 300);
+    });
+  }, 5000);
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>
