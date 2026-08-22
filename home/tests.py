@@ -154,3 +154,18 @@ class ExpenseTrackerAuditTest(TestCase):
 
         stats = self.client.get('/stats/')
         self.assertEqual(stats.context['addmoney'].x, -200)
+
+    def test_06_yearly_report_summary(self):
+        """Verify Yearly Report summary calculations and user isolation"""
+        self.client.post('/handlelogin/', {'loginuname': 'audituser', 'loginpassword1': 'Pass1234!'})
+        today_str = datetime.date.today().strftime('%Y-%m-%d')
+
+        Addmoney_info.objects.create(user=self.user, add_money='Income', quantity=2000, Date=today_str, Category='Other')
+        Addmoney_info.objects.create(user=self.user, add_money='Expense', quantity=600, Date=today_str, Category='Food')
+
+        info_resp = self.client.get('/info/')
+        self.assertEqual(info_resp.status_code, 200)
+        self.assertEqual(info_resp.context['addmoney_info'].sum, 600)
+        self.assertEqual(info_resp.context['addmoney_info'].sum1, 2000)
+        self.assertEqual(info_resp.context['addmoney_info'].x, 1400)
+

@@ -360,7 +360,23 @@ def info_year(request):
     return JsonResponse({'expense_category_data': finalrep}, safe=False)
 
 def info(request):
-    if request.session.has_key('is_logged'):
-        return render(request,'home/info.html')
+    if request.session.has_key('is_logged') :
+        todays_date = datetime.date.today()
+        one_year_ago = todays_date-datetime.timedelta(days=30*12)
+        user_id = request.session["user_id"]
+        user1 = User.objects.get(id=user_id)
+        addmoney_info = Addmoney_info.objects.filter(user = user1,Date__gte=one_year_ago,Date__lte=todays_date)
+        sum = 0 
+        for i in addmoney_info:
+            if i.add_money == 'Expense':
+                sum=sum+i.quantity
+        addmoney_info.sum = sum
+        sum1 = 0 
+        for i in addmoney_info:
+            if i.add_money == 'Income':
+                sum1 =sum1+i.quantity
+        addmoney_info.sum1 = sum1
+        addmoney_info.x = addmoney_info.sum1 - addmoney_info.sum
+        return render(request,'home/info.html',{'addmoney_info':addmoney_info})
     return redirect('home')
      

@@ -16,38 +16,72 @@
   </div>
   <div class="flex gap-3">
     <a href="/weekly" class="btn btn-ghost btn-sm">
-      <i class="fas fa-calendar-week" aria-hidden="true"></i> Weekly
+      <i class="fas fa-calendar-week" aria-hidden="true"></i> Weekly View
     </a>
     <a href="/stats" class="btn btn-ghost btn-sm">
-      <i class="fas fa-chart-pie" aria-hidden="true"></i> Monthly
+      <i class="fas fa-chart-pie" aria-hidden="true"></i> Monthly View
     </a>
   </div>
 </div>
 
-<div class="card">
-  <div class="card-header">
-    <span class="card-title">
-      <i class="fas fa-chart-pie" aria-hidden="true"></i>
-      Expense by Category
-    </span>
-    <span style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;">
-      Last 12 months
-    </span>
-  </div>
-  <div class="card-body" style="padding:var(--space-4);">
-    <div class="chart-wrapper" style="min-height:380px;">
-      <canvas id="myChart" role="img" aria-label="Yearly expense pie chart by category"></canvas>
+<div class="analytics-grid">
+
+  <!-- Chart -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="fas fa-chart-pie" aria-hidden="true"></i> Expense by Category</span>
+      <span style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Last 12 months</span>
+    </div>
+    <div class="card-body" style="padding:var(--space-4);">
+      <div class="chart-wrapper">
+        <canvas id="myChart" role="img" aria-label="Yearly expense chart by category"></canvas>
+      </div>
     </div>
   </div>
-</div>
 
-<div style="margin-top:var(--space-4);display:flex;gap:var(--space-3);flex-wrap:wrap;">
-  <a href="/stats" class="btn btn-outline">
-    <i class="fas fa-chart-pie" aria-hidden="true"></i> Monthly Report
-  </a>
-  <a href="/tables" class="btn btn-ghost">
-    <i class="fas fa-list-ul" aria-hidden="true"></i> Browse All Transactions
-  </a>
+  <!-- Summary -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="fas fa-calculator" aria-hidden="true"></i> Yearly Summary</span>
+      <span style="font-size:var(--text-xs);color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Last 12 months</span>
+    </div>
+    <div class="card-body">
+      <div class="analytics-summary">
+
+        <div class="summary-item">
+          <span class="summary-item-label">
+            <i class="fas fa-piggy-bank" style="color:var(--primary);"></i> Savings Target
+          </span>
+          <span class="summary-item-value">{{ user.userprofile.Savings }}</span>
+        </div>
+
+        <div class="summary-item">
+          <span class="summary-item-label">
+            <i class="fas fa-arrow-trend-down" style="color:var(--danger);"></i> Total Spent
+          </span>
+          <span class="summary-item-value negative">{{ addmoney_info.sum }}</span>
+        </div>
+
+        <div class="summary-item" {% if addmoney_info.x >= 0 %}style="border-color:#A7F3D0;background:var(--success-light);"{% else %}style="border-color:#FECACA;background:var(--danger-light);"{% endif %}>
+          <span class="summary-item-label">
+            <i class="fas fa-coins" {% if addmoney_info.x >= 0 %}style="color:var(--success);"{% else %}style="color:var(--danger);"{% endif %}></i> Amount Saved
+          </span>
+          <span class="summary-item-value {% if addmoney_info.x >= 0 %}positive{% else %}negative{% endif %}">{{ addmoney_info.x }}</span>
+        </div>
+
+      </div>
+
+      <div style="margin-top:var(--space-5);display:flex;flex-direction:column;gap:var(--space-2);">
+        <a href="/stats" class="btn btn-outline btn-block">
+          <i class="fas fa-chart-pie" aria-hidden="true"></i> View Monthly Report
+        </a>
+        <a href="/tables" class="btn btn-ghost btn-block">
+          <i class="fas fa-list-ul" aria-hidden="true"></i> Browse All Transactions
+        </a>
+      </div>
+    </div>
+  </div>
+
 </div>
 {% endblock %}
 
